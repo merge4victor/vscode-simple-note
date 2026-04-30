@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @vscode/vsce package --no-dependencies)",
+      "Bash(npm install *)"
+    ]
+  }
+}
