@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(npx @vscode/vsce package --no-dependencies)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "WebFetch(domain:marketplace.visualstudio.com)",
+      "Bash(curl -s -X POST \"https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery\" -H \"Content-Type: application/json\" -H \"Accept: application/json;api-version=3.0-preview.1\" -d \"{\\\\\"filters\\\\\":[{\\\\\"criteria\\\\\":[{\\\\\"filterType\\\\\":10,\\\\\"value\\\\\":\\\\\"altnotes\\\\\"}]}],\\\\\"flags\\\\\":100}\")",
+      "Bash(python -c \"import sys,json; data=json.load\\(sys.stdin\\); exts=data['results'][0]['extensions']; [print\\(e['publisher']['publisherName']+'.'+e['extensionName'], '-', e['displayName']\\) for e in exts]\")"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
-  "name": "vscode-simple-note",
-  "displayName": "Simple Note",
+  "name": "altnotes",
+  "displayName": "AltNote",
   "description": "Lightweight local note-taking — create, organize, and browse Markdown and plain-text notes in folders directly inside VS Code. No cloud sync, no authentication, no distractions.",
   "version": "1.0.0",
   "publisher": "mergen",
@@ -27,7 +27,7 @@
       "activitybar": [
         {
           "id": "simple-notes",
-          "title": "Simple Note",
+          "title": "AltNote",
           "icon": "images/onenote.svg"
         }
       ]
@@ -185,7 +185,7 @@
       ]
     },
     "configuration": {
-      "title": "Simple Note",
+      "title": "AltNote",
       "properties": {
         "simpleNotes.folder": {
           "type": "string",
