@@ -1,4 +1,4 @@
-# Simple Note
+# AltNote
 
 Lightweight local note-taking built as a VS Code extension. Create and organize Markdown, plain-text, and any other file type in folders — directly inside VS Code. No cloud sync, no authentication, no external services.
 
@@ -14,7 +14,7 @@ Lightweight local note-taking built as a VS Code extension. Create and organize 
 
 ## Getting Started
 
-1. Click the **Simple Note** icon in the activity bar
+1. Click the **AltNote** icon in the activity bar
 2. Click **Set Notes Folder** and pick a local directory (e.g. `~/Documents/notes`)
 3. Use the **`+`** button to create your first note
 
