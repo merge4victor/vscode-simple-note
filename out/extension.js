@@ -5,7 +5,6 @@ exports.deactivate = deactivate;
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
-// ── Helpers ────────────────────────────────────────────────────────────────
 function getNotesFolder() {
     return (vscode.workspace
         .getConfiguration("simpleNotes")
@@ -18,7 +17,6 @@ function sanitize(name) {
 function updateFolderContext() {
     vscode.commands.executeCommand("setContext", "simpleNotes.folderSet", !!getNotesFolder());
 }
-// ── Tree nodes ─────────────────────────────────────────────────────────────
 class FolderNode extends vscode.TreeItem {
     constructor(folderPath, name) {
         super(name, vscode.TreeItemCollapsibleState.Collapsed);
@@ -44,7 +42,6 @@ class FileNode extends vscode.TreeItem {
         };
     }
 }
-// ── Tree provider ──────────────────────────────────────────────────────────
 class NotesProvider {
     constructor() {
         this._change = new vscode.EventEmitter();
@@ -88,7 +85,6 @@ class NotesProvider {
         return [...folders, ...files];
     }
 }
-// ── Commands ───────────────────────────────────────────────────────────────
 function openNote(filePath) {
     vscode.workspace
         .openTextDocument(filePath)
@@ -154,7 +150,6 @@ function copyPath(item) {
     const itemPath = item.kind === "file" ? item.filePath : item.folderPath;
     vscode.env.clipboard.writeText(itemPath).then(() => vscode.window.showInformationMessage("Path copied to clipboard."));
 }
-// ── Helpers ────────────────────────────────────────────────────────────────
 function getAllFolders(rootDir) {
     const result = [];
     function walk(dir) {
@@ -281,9 +276,7 @@ function promptSetFolder() {
         .then((a) => { if (a)
         setFolder(); });
 }
-// ── Module-level provider ref (set during activate) ────────────────────────
 let provider;
-// ── Activation ─────────────────────────────────────────────────────────────
 function activate(context) {
     provider = new NotesProvider();
     updateFolderContext();

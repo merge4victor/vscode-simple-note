@@ -1,0 +1,9 @@
+.git/**
+.claude/**
+node_modules/**
+src/**
+out/**/*.js.map
+bash
+tsconfig.json
+package-lock.json
+*.vsix

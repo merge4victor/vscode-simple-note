@@ -1,22 +1,21 @@
 {
-  "name": "altnotes",
-  "displayName": "AltNotes",
-  "description": "Lightweight local note-taking for Altana engineers — create, organize, and browse Markdown and plain-text notes in folders directly inside VS Code. No cloud sync, no authentication, no distractions.",
+  "name": "vscode-simple-note",
+  "displayName": "Simple Note",
+  "description": "Lightweight local note-taking — create, organize, and browse Markdown and plain-text notes in folders directly inside VS Code. No cloud sync, no authentication, no distractions.",
   "version": "1.0.0",
-  "publisher": "altana-tech",
+  "publisher": "mergen",
   "author": {
-    "name": "Altana",
-    "url": "https://altana.ai"
+    "name": "Mergen"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/altana-tech/altnotes.git"
+    "url": "https://github.com/merge4victor/vscode-simple-note.git"
   },
-  "homepage": "https://github.com/altana-tech/altnotes#readme",
+  "homepage": "https://github.com/merge4victor/vscode-simple-note#readme",
   "bugs": {
-    "url": "https://github.com/altana-tech/altnotes/issues"
+    "url": "https://github.com/merge4victor/vscode-simple-note/issues"
   },
-  "keywords": ["notes", "markdown", "local", "altana"],
+  "keywords": ["notes", "markdown", "local"],
   "engines": {
     "vscode": "^1.116.0"
   },
@@ -28,7 +27,7 @@
       "activitybar": [
         {
           "id": "simple-notes",
-          "title": "AltNotes",
+          "title": "Simple Note",
           "icon": "images/onenote.svg"
         }
       ]
@@ -186,7 +185,7 @@
       ]
     },
     "configuration": {
-      "title": "AltNotes",
+      "title": "Simple Note",
       "properties": {
         "simpleNotes.folder": {
           "type": "string",

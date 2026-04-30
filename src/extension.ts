@@ -2,8 +2,6 @@ import * as vscode from "vscode";
 import * as fs from "fs";
 import * as path from "path";
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function getNotesFolder(): string | null {
   return (
     vscode.workspace
@@ -24,8 +22,6 @@ function updateFolderContext(): void {
     !!getNotesFolder()
   );
 }
-
-// ── Tree nodes ─────────────────────────────────────────────────────────────
 
 class FolderNode extends vscode.TreeItem {
   readonly kind = "folder" as const;
@@ -53,8 +49,6 @@ class FileNode extends vscode.TreeItem {
 }
 
 type TreeNode = FolderNode | FileNode;
-
-// ── Tree provider ──────────────────────────────────────────────────────────
 
 class NotesProvider implements vscode.TreeDataProvider<TreeNode> {
   private _change = new vscode.EventEmitter<void>();
@@ -93,8 +87,6 @@ class NotesProvider implements vscode.TreeDataProvider<TreeNode> {
     return [...folders, ...files];
   }
 }
-
-// ── Commands ───────────────────────────────────────────────────────────────
 
 function openNote(filePath: string): void {
   vscode.workspace
@@ -177,8 +169,6 @@ function copyPath(item: FileNode | FolderNode): void {
     vscode.window.showInformationMessage("Path copied to clipboard.")
   );
 }
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function getAllFolders(rootDir: string): string[] {
   const result: string[] = [];
@@ -319,11 +309,7 @@ function promptSetFolder(): void {
     .then((a) => { if (a) setFolder(); });
 }
 
-// ── Module-level provider ref (set during activate) ────────────────────────
-
 let provider: NotesProvider;
-
-// ── Activation ─────────────────────────────────────────────────────────────
 
 export function activate(context: vscode.ExtensionContext): void {
   provider = new NotesProvider();
