@@ -54,3 +54,6 @@ npm run compile
 npx @vscode/vsce package --no-dependencies --allow-missing-repository
 code --install-extension vscode-simple-note-1.0.0.vsix
 ```
+
+
+# Developed by Mr. Mergen from Australia :)
