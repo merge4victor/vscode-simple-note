@@ -20,9 +20,22 @@ GiderTakip/
 │   │   │       └── AppModule.kt
 │   │   └── res/
 │   │       ├── xml/
-│   │       │   └── file_provider_paths.xml  ← FileProvider yolları
+│   │       │   ├── file_provider_paths.xml  ← FileProvider yolları
+│   │       │   └── locale_config.xml        ← Desteklenen diller listesi (API 33+)
 │   │       └── values/
-│   │           └── strings.xml
+│   │           └── strings.xml              ← İngilizce (varsayılan fallback)
+│   │       └── values-tr/
+│   │           └── strings.xml              ← Türkçe
+│   │       └── values-zh-rCN/
+│   │           └── strings.xml              ← Çince (Basitleştirilmiş)
+│   │       └── values-ar/
+│   │           └── strings.xml              ← Arapça (RTL)
+│   │       └── values-ru/
+│   │           └── strings.xml              ← Rusça
+│   │       └── values-fr/
+│   │           └── strings.xml              ← Fransızca
+│   │       └── values-de/
+│   │           └── strings.xml              ← Almanca
 │   └── build.gradle.kts
 │
 ├── core/
@@ -88,10 +101,11 @@ GiderTakip/
 │   └── common/
 │       ├── src/main/java/com/gidertakip/core/common/
 │       │   ├── extension/
-│       │   │   ├── DateExtensions.kt      ← Long.toFormattedDate()
-│       │   │   └── DoubleExtensions.kt    ← Double.toCurrencyString()
+│       │   │   ├── DateExtensions.kt      ← Long.toFormattedDate(locale)
+│       │   │   └── DoubleExtensions.kt    ← Double.toCurrencyString(locale)
 │       │   └── util/
 │       │       ├── CsvExporter.kt         ← CSV oluşturma motoru
+│       │       ├── LocaleManager.kt       ← Per-App Language API sarmalayıcı
 │       │       └── Result.kt              ← sealed class Result<T>
 │       └── build.gradle.kts
 │
@@ -144,10 +158,11 @@ GiderTakip/
     └── settings/
         ├── src/main/java/com/gidertakip/feature/settings/
         │   ├── ui/
-        │   │   ├── SettingsScreen.kt      ← Ayarlar listesi
+        │   │   ├── SettingsScreen.kt      ← Ayarlar listesi (dil, tema, bütçe)
+        │   │   ├── LanguageScreen.kt      ← 7 dil seçim ekranı (RadioButton listesi)
         │   │   └── BudgetScreen.kt        ← Kategori bütçe yönetimi
         │   └── viewmodel/
-        │       └── SettingsViewModel.kt
+        │       └── SettingsViewModel.kt   ← DataStore dil/tema tercihleri
         └── build.gradle.kts
 ```
 
@@ -170,7 +185,8 @@ core:data
 core:domain  (saf Kotlin — Android bağımlılığı yok)
 core:database → core:domain
 core:designsystem → (yalnızca Compose + Material3)
-core:common → (yalnızca Kotlin stdlib + Context)
+core:common → (Kotlin stdlib + Context + DataStore)
+             └── LocaleManager  ← feature:settings tarafından kullanılır
 ```
 
 ---
@@ -179,7 +195,7 @@ core:common → (yalnızca Kotlin stdlib + Context)
 
 ```
 settings.gradle.kts          ← Modül include listesi
-gradle/libs.versions.toml    ← Version catalog (TOML)
+gradle/libs.versions.toml    ← Version catalog (Room, ML Kit, Compose, DataStore…)
 build.gradle.kts (root)      ← Ortak plugin bloğu
 app/build.gradle.kts
 core/database/build.gradle.kts
@@ -192,4 +208,19 @@ feature/receipt-scanner/build.gradle.kts
 feature/expense-detail/build.gradle.kts
 feature/statistics/build.gradle.kts
 feature/settings/build.gradle.kts
+```
+
+## Adım 6'da Oluşturulacak Dosyalar (Çok Dil)
+
+```
+app/src/main/res/xml/locale_config.xml
+app/src/main/res/values/strings.xml          (İngilizce — fallback)
+app/src/main/res/values-tr/strings.xml       (Türkçe)
+app/src/main/res/values-zh-rCN/strings.xml   (Çince Basitleştirilmiş)
+app/src/main/res/values-ar/strings.xml       (Arapça)
+app/src/main/res/values-ru/strings.xml       (Rusça)
+app/src/main/res/values-fr/strings.xml       (Fransızca)
+app/src/main/res/values-de/strings.xml       (Almanca)
+core/common/.../util/LocaleManager.kt
+feature/settings/.../ui/LanguageScreen.kt
 ```

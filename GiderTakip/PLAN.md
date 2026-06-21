@@ -32,6 +32,94 @@ Tamamen çevrimdışı çalışan, modüler mimaride geliştirilmiş, yapay zeka
 | E8 | **Biyometrik Kilit** | İsteğe bağlı parmak izi / yüz tanıma ile uygulama kilidi |
 | E9 | **Para Birimi Seçimi** | ₺ TRY, $ USD, € EUR görüntüleme desteği |
 | E10 | **Widget** | Ana ekranda toplam harcama ve hızlı ekleme widget'ı |
+| E11 | **Çok Dil Desteği** | Uygulama içi dil seçimi: Türkçe, İngilizce, Çince, Arapça, Rusça, Fransızca, Almanca |
+
+---
+
+## Çok Dil Desteği (E11)
+
+### Desteklenen Diller
+
+| Kod | Dil | Yön | Bayrak |
+|-----|-----|-----|--------|
+| `tr` | Türkçe | LTR | 🇹🇷 |
+| `en` | İngilizce | LTR | 🇬🇧 |
+| `zh-CN` | Çince (Basitleştirilmiş) | LTR | 🇨🇳 |
+| `ar` | Arapça | **RTL** | 🇸🇦 |
+| `ru` | Rusça | LTR | 🇷🇺 |
+| `fr` | Fransızca | LTR | 🇫🇷 |
+| `de` | Almanca | LTR | 🇩🇪 |
+
+### Teknik Yaklaşım
+
+```
+Android 13+ (API 33)  : AppCompatDelegate.setApplicationLocales(LocaleListCompat)
+Android 8–12 (API 26–32) : Resources.updateConfiguration() + Activity.recreate()
+Tercih Kalıcılığı     : DataStore<Preferences> → "app_language" anahtarı
+```
+
+- `LocaleManager` yardımcı sınıfı `core:common` modülünde yer alır
+- `SettingsViewModel` dil değişikliğini tetikler; `MainActivity` locale'i uygular
+- Arapça seçildiğinde `LayoutDirection.Rtl` otomatik devreye girer (Compose + `android:supportsRtl="true"`)
+- Dil değişimi anında **Activity yeniden oluşturulur** (recreate), veri kaybı olmaz
+
+### Kaynak Dizin Yapısı (strings)
+
+```
+app/src/main/res/
+├── values/strings.xml          ← İngilizce (varsayılan fallback)
+├── values-tr/strings.xml       ← Türkçe
+├── values-zh-rCN/strings.xml   ← Çince Basitleştirilmiş
+├── values-ar/strings.xml       ← Arapça (RTL)
+├── values-ru/strings.xml       ← Rusça
+├── values-fr/strings.xml       ← Fransızca
+└── values-de/strings.xml       ← Almanca
+```
+
+### Per-App Language API (Android 13+)
+
+```kotlin
+// Dil değiştirme
+fun setLocale(languageTag: String) {
+    val localeList = LocaleListCompat.forLanguageTags(languageTag)
+    AppCompatDelegate.setApplicationLocales(localeList)
+    // Sistem tercihlere yazar, Activity.recreate() gerekmez
+}
+
+// Mevcut dili okuma
+fun getCurrentLocale(): String =
+    AppCompatDelegate.getApplicationLocales()[0]?.toLanguageTag() ?: "en"
+```
+
+### Ayarlar Ekranı — Dil Seçim UI
+
+```
+┌─────────────────────────────────┐
+│  Dil / Language                 │
+├─────────────────────────────────┤
+│  ○ 🇹🇷 Türkçe                   │
+│  ● 🇬🇧 English          (aktif) │
+│  ○ 🇨🇳 中文 (简体)               │
+│  ○ 🇸🇦 العربية                  │
+│  ○ 🇷🇺 Русский                  │
+│  ○ 🇫🇷 Français                 │
+│  ○ 🇩🇪 Deutsch                  │
+└─────────────────────────────────┘
+```
+
+### OCR — Çok Dilli Tutar Anahtar Kelimeleri
+
+```
+Türkçe  : toplam, tutar, genel toplam
+İngilizce : total, amount, grand total
+Çince   : 合计, 总计, 金额
+Arapça  : مجموع, الإجمالي
+Rusça   : итого, сумма
+Fransızca : total, montant
+Almanca : gesamtbetrag, betrag, gesamt
+```
+
+> OCR dil bağımsız çalışır; regex tüm dillerin anahtar kelimelerini **aynı anda** tarar.
 
 ---
 
@@ -43,12 +131,14 @@ UI               : Jetpack Compose + Material Design 3
 Mimari           : MVVM + Clean Architecture
 DI               : Hilt 2.51
 Veritabanı       : Room 2.6.x
+Tercih Kalıcılığı: DataStore Preferences 1.1.x  (dil, tema, para birimi)
 Navigation       : Navigation Compose
 Görüntü Yükleme  : Coil 2.x
 OCR              : Google ML Kit Text Recognition 16.x
 Grafikler        : Vico (papacoelho/vico)
 Coroutines       : Kotlin Coroutines + StateFlow/SharedFlow
 Tarih/Saat       : java.time (minSdk 26)
+Lokalizasyon     : Android Per-App Language API + AppCompatDelegate
 Test             : JUnit 5, MockK, Turbine
 ```
 
@@ -161,6 +251,14 @@ data class BudgetEntity(
 - `Intent.ACTION_SEND` ile paylaşım
 - İsteğe bağlı: tarih aralığı filtreli export
 
+### Adım 6 — Çok Dil Desteği (E11)
+- `gradle/libs.versions.toml`'a DataStore bağımlılığı ekleme
+- `core:common/LocaleManager.kt` — Per-App Language API sarmalayıcı
+- `app/src/main/res/values-{tr,zh-rCN,ar,ru,fr,de}/strings.xml` — 7 dil kaynağı
+- `AndroidManifest.xml` `<locale-config>` ve `supportsRtl="true"` güncelleme
+- `feature:settings/LanguageScreen.kt` — RadioButton'lı dil seçim ekranı
+- `SettingsViewModel` DataStore entegrasyonu
+
 ---
 
 ## Ekran Listesi
@@ -213,8 +311,10 @@ Mağaza  : İlk 1-3 satır (büyük harfli veya tümü büyük blok)
 - **FAB**: Dashboard'da "Harcama Ekle" (manuel veya tarama seç)
 - **Boş Durum**: İlk kullanımda onboarding kartı
 - **Hata Durumu**: OCR başarısız → otomatik manuel forma geç
-- **Tarih Formatı**: `dd MMMM yyyy` Türkçe locale
-- **Para Formatı**: `#.##0,00 ₺` Türkçe locale
+- **Tarih Formatı**: `dd MMMM yyyy` — seçili locale'e göre dinamik (`DateTimeFormatter.ofLocalizedDate`)
+- **Para Formatı**: `NumberFormat.getCurrencyInstance(locale)` — locale'e uygun ondalık ve para birimi
+- **RTL Desteği**: Arapça seçildiğinde `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl)` ile tam RTL
+- **İlk Açılış**: Sistem dilini oku → destekleniyorsa uygula, değilse İngilizce
 
 ---
 
@@ -235,3 +335,4 @@ Integration : Room in-memory DB sorgu testleri
 - [ ] Adım 3: Gerçek cihazda kamera açılıyor, fiş taranıyor, tutar doğru çıkarılıyor
 - [ ] Adım 4: Harcama eklenip liste'de görünüyor, Room'dan geliyor
 - [ ] Adım 5: CSV dosyası oluşuyor, WhatsApp ile paylaşılabiliyor
+- [ ] Adım 6: 7 dil arasında geçiş yapılabiliyor, Arapça'da UI sağdan sola dönüyor, tercih uygulama yeniden başlatıldığında korunuyor
