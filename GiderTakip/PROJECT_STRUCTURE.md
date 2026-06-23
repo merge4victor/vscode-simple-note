@@ -1,77 +1,77 @@
-# GiderTakip — Proje Dosya Yapısı
+# Expense Tracker — Project File Structure
 
 ```
-GiderTakip/
+ExpenseTracker/
 │
 ├── buildSrc/
 │   └── src/main/kotlin/
-│       ├── Dependencies.kt          ← Tüm kütüphane versiyonları
-│       └── Plugins.kt               ← Plugin ID'leri
+│       ├── Dependencies.kt          ← All library versions
+│       └── Plugins.kt               ← Plugin IDs
 │
 ├── app/
 │   ├── src/main/
 │   │   ├── AndroidManifest.xml
-│   │   ├── java/com/gidertakip/
-│   │   │   ├── GiderTakipApplication.kt   ← Hilt @HiltAndroidApp
-│   │   │   ├── MainActivity.kt            ← NavHost başlangıcı
+│   │   ├── java/com/expensetracker/
+│   │   │   ├── ExpenseTrackerApp.kt       ← Hilt @HiltAndroidApp
+│   │   │   ├── MainActivity.kt            ← NavHost entry point
 │   │   │   ├── navigation/
-│   │   │   │   └── AppNavGraph.kt         ← Tüm rotalar
+│   │   │   │   └── AppNavGraph.kt         ← All routes
 │   │   │   └── di/
 │   │   │       └── AppModule.kt
 │   │   └── res/
 │   │       ├── xml/
-│   │       │   ├── file_provider_paths.xml  ← FileProvider yolları
-│   │       │   └── locale_config.xml        ← Desteklenen diller listesi (API 33+)
-│   │       └── values/
-│   │           └── strings.xml              ← İngilizce (varsayılan fallback)
-│   │       └── values-tr/
-│   │           └── strings.xml              ← Türkçe
-│   │       └── values-zh-rCN/
-│   │           └── strings.xml              ← Çince (Basitleştirilmiş)
-│   │       └── values-ar/
-│   │           └── strings.xml              ← Arapça (RTL)
-│   │       └── values-ru/
-│   │           └── strings.xml              ← Rusça
-│   │       └── values-fr/
-│   │           └── strings.xml              ← Fransızca
+│   │       │   ├── file_provider_paths.xml  ← FileProvider paths
+│   │       │   └── locale_config.xml        ← Supported locales list (API 33+)
+│   │       ├── values/
+│   │       │   └── strings.xml              ← English (default fallback)
+│   │       ├── values-tr/
+│   │       │   └── strings.xml              ← Turkish
+│   │       ├── values-zh-rCN/
+│   │       │   └── strings.xml              ← Chinese Simplified
+│   │       ├── values-ar/
+│   │       │   └── strings.xml              ← Arabic (RTL)
+│   │       ├── values-ru/
+│   │       │   └── strings.xml              ← Russian
+│   │       ├── values-fr/
+│   │       │   └── strings.xml              ← French
 │   │       └── values-de/
-│   │           └── strings.xml              ← Almanca
+│   │           └── strings.xml              ← German
 │   └── build.gradle.kts
 │
 ├── core/
 │   │
 │   ├── database/
-│   │   ├── src/main/java/com/gidertakip/core/database/
+│   │   ├── src/main/java/com/expensetracker/core/database/
 │   │   │   ├── entity/
 │   │   │   │   ├── ExpenseEntity.kt       ← Room @Entity
 │   │   │   │   └── BudgetEntity.kt        ← Room @Entity
 │   │   │   ├── dao/
-│   │   │   │   ├── ExpenseDao.kt          ← CRUD + Flow sorguları
+│   │   │   │   ├── ExpenseDao.kt          ← CRUD + Flow queries
 │   │   │   │   └── BudgetDao.kt
 │   │   │   ├── converter/
 │   │   │   │   └── CategoryConverter.kt   ← @TypeConverter
-│   │   │   └── GiderTakipDatabase.kt      ← @Database singleton
+│   │   │   └── ExpenseTrackerDatabase.kt  ← @Database singleton
 │   │   └── build.gradle.kts
 │   │
 │   ├── designsystem/
-│   │   ├── src/main/java/com/gidertakip/core/designsystem/
+│   │   ├── src/main/java/com/expensetracker/core/designsystem/
 │   │   │   ├── theme/
-│   │   │   │   ├── Color.kt               ← Renk paleti
+│   │   │   │   ├── Color.kt               ← Color palette
 │   │   │   │   ├── Theme.kt               ← MaterialTheme wrapper
-│   │   │   │   └── Type.kt                ← Tipografi
+│   │   │   │   └── Type.kt                ← Typography
 │   │   │   └── component/
-│   │   │       ├── GiderCard.kt           ← Harcama listesi kartı
-│   │   │       ├── CategoryChip.kt        ← Kategori etiketi
-│   │   │       ├── AmountText.kt          ← Para birimi formatlı metin
+│   │   │       ├── ExpenseCard.kt         ← Expense list card
+│   │   │       ├── CategoryChip.kt        ← Category label chip
+│   │   │       ├── AmountText.kt          ← Currency-formatted text
 │   │   │       └── LoadingIndicator.kt
 │   │   └── build.gradle.kts
 │   │
 │   ├── domain/
-│   │   ├── src/main/java/com/gidertakip/core/domain/
+│   │   ├── src/main/java/com/expensetracker/core/domain/
 │   │   │   ├── model/
-│   │   │   │   ├── Expense.kt             ← Domain modeli
+│   │   │   │   ├── Expense.kt             ← Domain model
 │   │   │   │   ├── Budget.kt
-│   │   │   │   └── Category.kt            ← Enum
+│   │   │   │   └── Category.kt            ← Enum (GROCERY, RESTAURANT…)
 │   │   │   ├── repository/
 │   │   │   │   ├── ExpenseRepository.kt   ← Interface
 │   │   │   │   └── BudgetRepository.kt    ← Interface
@@ -86,7 +86,7 @@ GiderTakip/
 │   │   └── build.gradle.kts
 │   │
 │   ├── data/
-│   │   ├── src/main/java/com/gidertakip/core/data/
+│   │   ├── src/main/java/com/expensetracker/core/data/
 │   │   │   ├── repository/
 │   │   │   │   ├── ExpenseRepositoryImpl.kt
 │   │   │   │   └── BudgetRepositoryImpl.kt
@@ -99,80 +99,80 @@ GiderTakip/
 │   │   └── build.gradle.kts
 │   │
 │   └── common/
-│       ├── src/main/java/com/gidertakip/core/common/
+│       ├── src/main/java/com/expensetracker/core/common/
 │       │   ├── extension/
 │       │   │   ├── DateExtensions.kt      ← Long.toFormattedDate(locale)
 │       │   │   └── DoubleExtensions.kt    ← Double.toCurrencyString(locale)
 │       │   └── util/
-│       │       ├── CsvExporter.kt         ← CSV oluşturma motoru
-│       │       ├── LocaleManager.kt       ← Per-App Language API sarmalayıcı
+│       │       ├── CsvExporter.kt         ← CSV generation engine
+│       │       ├── LocaleManager.kt       ← Per-App Language API wrapper
 │       │       └── Result.kt              ← sealed class Result<T>
 │       └── build.gradle.kts
 │
 └── feature/
     │
     ├── dashboard/
-    │   ├── src/main/java/com/gidertakip/feature/dashboard/
+    │   ├── src/main/java/com/expensetracker/feature/dashboard/
     │   │   ├── ui/
-    │   │   │   ├── DashboardScreen.kt     ← Ana ekran Composable
-    │   │   │   ├── ExpenseListItem.kt     ← Liste öğesi
-    │   │   │   └── MonthlySummaryCard.kt  ← Aylık özet kartı
+    │   │   │   ├── DashboardScreen.kt     ← Home screen Composable
+    │   │   │   ├── ExpenseListItem.kt     ← List row item
+    │   │   │   └── MonthlySummaryCard.kt  ← Monthly summary card
     │   │   └── viewmodel/
     │   │       └── DashboardViewModel.kt
     │   └── build.gradle.kts
     │
     ├── receipt-scanner/
-    │   ├── src/main/java/com/gidertakip/feature/scanner/
+    │   ├── src/main/java/com/expensetracker/feature/scanner/
     │   │   ├── ui/
-    │   │   │   ├── ScannerScreen.kt       ← Kamera önizleme + kontroller
-    │   │   │   └── ScanResultScreen.kt    ← OCR sonucu + düzenleme
+    │   │   │   ├── ScannerScreen.kt       ← Camera preview + controls
+    │   │   │   └── ScanResultScreen.kt    ← OCR result + editable fields
     │   │   ├── viewmodel/
     │   │   │   └── ScannerViewModel.kt
     │   │   ├── camera/
     │   │   │   └── CameraManager.kt       ← CameraX wrapper
     │   │   └── ocr/
-    │   │       ├── OcrProcessor.kt        ← ML Kit entegrasyonu
-    │   │       └── TextExtractor.kt       ← Regex ile veri çıkarma
+    │   │       ├── OcrProcessor.kt        ← ML Kit integration
+    │   │       └── TextExtractor.kt       ← Regex data extraction
     │   └── build.gradle.kts
     │
     ├── expense-detail/
-    │   ├── src/main/java/com/gidertakip/feature/expense/
+    │   ├── src/main/java/com/expensetracker/feature/expense/
     │   │   ├── ui/
-    │   │   │   ├── ExpenseDetailScreen.kt ← Ekle/Düzenle formu
-    │   │   │   ├── CategorySelector.kt    ← Chip grubu
+    │   │   │   ├── ExpenseDetailScreen.kt ← Add / Edit form
+    │   │   │   ├── CategorySelector.kt    ← Chip group
     │   │   │   └── DatePickerDialog.kt    ← Material3 DatePicker
     │   │   └── viewmodel/
     │   │       └── ExpenseDetailViewModel.kt
     │   └── build.gradle.kts
     │
     ├── statistics/
-    │   ├── src/main/java/com/gidertakip/feature/statistics/
+    │   ├── src/main/java/com/expensetracker/feature/statistics/
     │   │   ├── ui/
-    │   │   │   ├── StatisticsScreen.kt    ← Grafik ekranı
-    │   │   │   ├── CategoryPieChart.kt    ← Pasta grafik
-    │   │   │   └── MonthlyBarChart.kt     ← Aylık çubuk grafik
+    │   │   │   ├── StatisticsScreen.kt    ← Charts screen
+    │   │   │   ├── CategoryPieChart.kt    ← Pie chart by category
+    │   │   │   └── MonthlyBarChart.kt     ← Monthly bar chart
     │   │   └── viewmodel/
     │   │       └── StatisticsViewModel.kt
     │   └── build.gradle.kts
     │
     └── settings/
-        ├── src/main/java/com/gidertakip/feature/settings/
+        ├── src/main/java/com/expensetracker/feature/settings/
         │   ├── ui/
-        │   │   ├── SettingsScreen.kt      ← Ayarlar listesi (dil, tema, bütçe)
-        │   │   ├── LanguageScreen.kt      ← 7 dil seçim ekranı (RadioButton listesi)
-        │   │   └── BudgetScreen.kt        ← Kategori bütçe yönetimi
+        │   │   ├── SettingsScreen.kt      ← Settings list (language, theme, budget)
+        │   │   ├── LanguageScreen.kt      ← 7-language picker (RadioButton list)
+        │   │   └── BudgetScreen.kt        ← Per-category budget management
         │   └── viewmodel/
-        │       └── SettingsViewModel.kt   ← DataStore dil/tema tercihleri
+        │       └── SettingsViewModel.kt   ← DataStore language/theme preferences
         └── build.gradle.kts
 ```
 
 ---
 
-## Modül Bağımlılık Grafiği
+## Module Dependency Graph
 
 ```
 app
- ├── feature:dashboard      → core:domain, core:designsystem
+ ├── feature:dashboard       → core:domain, core:designsystem
  ├── feature:receipt-scanner → core:domain, core:designsystem, core:common
  ├── feature:expense-detail  → core:domain, core:designsystem
  ├── feature:statistics      → core:domain, core:designsystem
@@ -182,21 +182,21 @@ core:data
  ├── core:domain
  └── core:database
 
-core:domain  (saf Kotlin — Android bağımlılığı yok)
-core:database → core:domain
-core:designsystem → (yalnızca Compose + Material3)
-core:common → (Kotlin stdlib + Context + DataStore)
-             └── LocaleManager  ← feature:settings tarafından kullanılır
+core:domain       (pure Kotlin — no Android dependency)
+core:database     → core:domain
+core:designsystem → (Compose + Material3 only)
+core:common       → (Kotlin stdlib + Context + DataStore)
+                    └── LocaleManager  ← consumed by feature:settings
 ```
 
 ---
 
-## Adım 1'de Oluşturulacak Dosyalar
+## Files Created in Step 1
 
 ```
-settings.gradle.kts          ← Modül include listesi
-gradle/libs.versions.toml    ← Version catalog (Room, ML Kit, Compose, DataStore…)
-build.gradle.kts (root)      ← Ortak plugin bloğu
+settings.gradle.kts
+gradle/libs.versions.toml        ← Room, ML Kit, Compose, Hilt, DataStore…
+build.gradle.kts (root)
 app/build.gradle.kts
 core/database/build.gradle.kts
 core/designsystem/build.gradle.kts
@@ -210,17 +210,17 @@ feature/statistics/build.gradle.kts
 feature/settings/build.gradle.kts
 ```
 
-## Adım 6'da Oluşturulacak Dosyalar (Çok Dil)
+## Files Created in Step 6 (Multi-Language)
 
 ```
 app/src/main/res/xml/locale_config.xml
-app/src/main/res/values/strings.xml          (İngilizce — fallback)
-app/src/main/res/values-tr/strings.xml       (Türkçe)
-app/src/main/res/values-zh-rCN/strings.xml   (Çince Basitleştirilmiş)
-app/src/main/res/values-ar/strings.xml       (Arapça)
-app/src/main/res/values-ru/strings.xml       (Rusça)
-app/src/main/res/values-fr/strings.xml       (Fransızca)
-app/src/main/res/values-de/strings.xml       (Almanca)
+app/src/main/res/values/strings.xml           (English — default)
+app/src/main/res/values-tr/strings.xml        (Turkish)
+app/src/main/res/values-zh-rCN/strings.xml    (Chinese Simplified)
+app/src/main/res/values-ar/strings.xml        (Arabic)
+app/src/main/res/values-ru/strings.xml        (Russian)
+app/src/main/res/values-fr/strings.xml        (French)
+app/src/main/res/values-de/strings.xml        (German)
 core/common/.../util/LocaleManager.kt
 feature/settings/.../ui/LanguageScreen.kt
 ```

@@ -1,104 +1,103 @@
-# GiderTakip — Android Gider Takip Uygulaması
+# Expense Tracker — Android App
 
-## Genel Bakış
+## Overview
 
-Tamamen çevrimdışı çalışan, modüler mimaride geliştirilmiş, yapay zeka destekli fiş tarama özelliğine sahip Android gider takip uygulaması.
-
----
-
-## Gereksinimler
-
-### Zorunlu Özellikler (MVP)
-
-| # | Özellik | Açıklama |
-|---|---------|----------|
-| F1 | **OCR ile Fiş Tarama** | ML Kit Text Recognition ile kamera görüntüsünden tutar, tarih, mağaza adı çıkarma |
-| F2 | **Galeri Entegrasyonu** | Çekilen fişleri MediaStore API ile "GiderTakipUygulamasi" albümünde saklama |
-| F3 | **Manuel Düzenleme Formu** | Tutar, tarih, mağaza, kategori alanlarını içeren Compose formu |
-| F4 | **CSV Dışa Aktarma** | Harcamaları CSV'ye dönüştürüp FileProvider/Intent ile paylaşma |
-| F5 | **Ana Ekran (Dashboard)** | Harcama listesi, aylık özet, hızlı ekleme FAB |
-
-### Ek Özellikler (Enhancement)
-
-| # | Özellik | Açıklama |
-|---|---------|----------|
-| E1 | **İstatistik & Grafikler** | Kategoriye ve aya göre pasta/çubuk grafik (Vico kütüphanesi) |
-| E2 | **Bütçe Yönetimi** | Kategori bazlı aylık bütçe belirleme ve aşım uyarıları |
-| E3 | **Gelişmiş Arama / Filtre** | Tarih aralığı, kategori, tutar ve mağaza adına göre filtreleme |
-| E4 | **Karanlık Mod** | Material Design 3 dinamik renk + Aydınlık/Karanlık mod |
-| E5 | **Tekrarlayan Giderler** | Kira, fatura gibi aylık sabit giderleri otomatik oluşturma |
-| E6 | **Harcama Notları** | Her harcamaya ek not ekleme alanı |
-| E7 | **JSON Yedekleme** | Veritabanını JSON'a aktarma ve geri yükleme |
-| E8 | **Biyometrik Kilit** | İsteğe bağlı parmak izi / yüz tanıma ile uygulama kilidi |
-| E9 | **Para Birimi Seçimi** | ₺ TRY, $ USD, € EUR görüntüleme desteği |
-| E10 | **Widget** | Ana ekranda toplam harcama ve hızlı ekleme widget'ı |
-| E11 | **Çok Dil Desteği** | Uygulama içi dil seçimi: Türkçe, İngilizce, Çince, Arapça, Rusça, Fransızca, Almanca |
+A fully offline, modular Android expense tracking app with AI-powered receipt scanning, multi-language UI, and local Room database storage.
 
 ---
 
-## Çok Dil Desteği (E11)
+## Requirements
 
-### Desteklenen Diller
+### Core Features (MVP)
 
-| Kod | Dil | Yön | Bayrak |
-|-----|-----|-----|--------|
-| `tr` | Türkçe | LTR | 🇹🇷 |
-| `en` | İngilizce | LTR | 🇬🇧 |
-| `zh-CN` | Çince (Basitleştirilmiş) | LTR | 🇨🇳 |
-| `ar` | Arapça | **RTL** | 🇸🇦 |
-| `ru` | Rusça | LTR | 🇷🇺 |
-| `fr` | Fransızca | LTR | 🇫🇷 |
-| `de` | Almanca | LTR | 🇩🇪 |
+| # | Feature | Description |
+|---|---------|-------------|
+| F1 | **OCR Receipt Scanning** | ML Kit Text Recognition — extract amount, date, merchant from camera image |
+| F2 | **Gallery Integration** | Save receipt photos via MediaStore API into a dedicated "ExpenseTracker" album |
+| F3 | **Manual Edit Form** | Compose form with amount, date, merchant, category fields |
+| F4 | **CSV Export & Share** | Convert expenses to CSV and share via FileProvider / Intent (WhatsApp, email…) |
+| F5 | **Dashboard** | Expense list, monthly summary card, quick-add FAB |
 
-### Teknik Yaklaşım
+### Enhancement Features
+
+| # | Feature | Description |
+|---|---------|-------------|
+| E1 | **Statistics & Charts** | Pie and bar charts by category and month (Vico library) |
+| E2 | **Budget Management** | Set monthly limits per category, show overspend alerts |
+| E3 | **Advanced Search / Filter** | Filter by date range, category, amount, merchant name |
+| E4 | **Dark Mode** | Material Design 3 dynamic color + light/dark theme toggle |
+| E5 | **Recurring Expenses** | Auto-generate fixed monthly expenses (rent, subscriptions…) |
+| E6 | **Expense Notes** | Optional free-text note field per expense |
+| E7 | **JSON Backup** | Export full database to JSON and restore from it |
+| E8 | **Biometric Lock** | Optional fingerprint / face unlock for the app |
+| E9 | **Currency Selection** | Display amounts in ₺ TRY, $ USD, or € EUR |
+| E10 | **Home Widget** | Monthly total and quick-add widget on the Android home screen |
+| E11 | **Multi-Language UI** | In-app language picker: English, Turkish, Chinese, Arabic, Russian, French, German |
+
+---
+
+## Multi-Language Support (E11)
+
+### Supported Languages
+
+| Code | Language | Direction | Flag |
+|------|----------|-----------|------|
+| `en` | English | LTR | 🇬🇧 |
+| `tr` | Turkish | LTR | 🇹🇷 |
+| `zh-CN` | Chinese (Simplified) | LTR | 🇨🇳 |
+| `ar` | Arabic | **RTL** | 🇸🇦 |
+| `ru` | Russian | LTR | 🇷🇺 |
+| `fr` | French | LTR | 🇫🇷 |
+| `de` | German | LTR | 🇩🇪 |
+
+> **Default language**: English. On first launch, system locale is checked — if supported, it is applied; otherwise English is used.
+
+### Technical Approach
 
 ```
-Android 13+ (API 33)  : AppCompatDelegate.setApplicationLocales(LocaleListCompat)
-Android 8–12 (API 26–32) : Resources.updateConfiguration() + Activity.recreate()
-Tercih Kalıcılığı     : DataStore<Preferences> → "app_language" anahtarı
+Android 13+ (API 33)   : AppCompatDelegate.setApplicationLocales(LocaleListCompat)
+Android 8–12 (API 26–32): Resources.updateConfiguration() + Activity.recreate()
+Persistence             : DataStore<Preferences> → key: "app_language"
 ```
 
-- `LocaleManager` yardımcı sınıfı `core:common` modülünde yer alır
-- `SettingsViewModel` dil değişikliğini tetikler; `MainActivity` locale'i uygular
-- Arapça seçildiğinde `LayoutDirection.Rtl` otomatik devreye girer (Compose + `android:supportsRtl="true"`)
-- Dil değişimi anında **Activity yeniden oluşturulur** (recreate), veri kaybı olmaz
+- `LocaleManager` utility lives in `core:common`
+- `SettingsViewModel` triggers language change; `MainActivity` applies it on start
+- Arabic triggers `LayoutDirection.Rtl` automatically (Compose + `android:supportsRtl="true"`)
 
-### Kaynak Dizin Yapısı (strings)
+### String Resource Directories
 
 ```
 app/src/main/res/
-├── values/strings.xml          ← İngilizce (varsayılan fallback)
-├── values-tr/strings.xml       ← Türkçe
-├── values-zh-rCN/strings.xml   ← Çince Basitleştirilmiş
-├── values-ar/strings.xml       ← Arapça (RTL)
-├── values-ru/strings.xml       ← Rusça
-├── values-fr/strings.xml       ← Fransızca
-└── values-de/strings.xml       ← Almanca
+├── values/strings.xml          ← English (default fallback)
+├── values-tr/strings.xml       ← Turkish
+├── values-zh-rCN/strings.xml   ← Chinese Simplified
+├── values-ar/strings.xml       ← Arabic (RTL)
+├── values-ru/strings.xml       ← Russian
+├── values-fr/strings.xml       ← French
+└── values-de/strings.xml       ← German
 ```
 
 ### Per-App Language API (Android 13+)
 
 ```kotlin
-// Dil değiştirme
 fun setLocale(languageTag: String) {
-    val localeList = LocaleListCompat.forLanguageTags(languageTag)
-    AppCompatDelegate.setApplicationLocales(localeList)
-    // Sistem tercihlere yazar, Activity.recreate() gerekmez
+    AppCompatDelegate.setApplicationLocales(
+        LocaleListCompat.forLanguageTags(languageTag)
+    )
 }
 
-// Mevcut dili okuma
 fun getCurrentLocale(): String =
     AppCompatDelegate.getApplicationLocales()[0]?.toLanguageTag() ?: "en"
 ```
 
-### Ayarlar Ekranı — Dil Seçim UI
+### Language Picker UI (Settings Screen)
 
 ```
 ┌─────────────────────────────────┐
-│  Dil / Language                 │
+│  Language                       │
 ├─────────────────────────────────┤
+│  ● 🇬🇧 English         (active) │
 │  ○ 🇹🇷 Türkçe                   │
-│  ● 🇬🇧 English          (aktif) │
 │  ○ 🇨🇳 中文 (简体)               │
 │  ○ 🇸🇦 العربية                  │
 │  ○ 🇷🇺 Русский                  │
@@ -107,104 +106,104 @@ fun getCurrentLocale(): String =
 └─────────────────────────────────┘
 ```
 
-### OCR — Çok Dilli Tutar Anahtar Kelimeleri
+### OCR — Multi-Language Amount Keywords
 
 ```
-Türkçe  : toplam, tutar, genel toplam
-İngilizce : total, amount, grand total
-Çince   : 合计, 总计, 金额
-Arapça  : مجموع, الإجمالي
-Rusça   : итого, сумма
-Fransızca : total, montant
-Almanca : gesamtbetrag, betrag, gesamt
+English  : total, amount, grand total
+Turkish  : toplam, tutar, genel toplam
+Chinese  : 合计, 总计, 金额
+Arabic   : مجموع, الإجمالي
+Russian  : итого, сумма
+French   : total, montant
+German   : gesamtbetrag, betrag, gesamt
 ```
 
-> OCR dil bağımsız çalışır; regex tüm dillerin anahtar kelimelerini **aynı anda** tarar.
+> OCR runs language-agnostic — the regex matches keywords from all languages simultaneously.
 
 ---
 
-## Teknoloji Yığını
+## Technology Stack
 
 ```
-Dil              : Kotlin 2.0.x
+Language         : Kotlin 2.0.x
 UI               : Jetpack Compose + Material Design 3
-Mimari           : MVVM + Clean Architecture
+Architecture     : MVVM + Clean Architecture
 DI               : Hilt 2.51
-Veritabanı       : Room 2.6.x
-Tercih Kalıcılığı: DataStore Preferences 1.1.x  (dil, tema, para birimi)
+Database         : Room 2.6.x
+Preferences      : DataStore Preferences 1.1.x  (language, theme, currency)
 Navigation       : Navigation Compose
-Görüntü Yükleme  : Coil 2.x
+Image Loading    : Coil 2.x
 OCR              : Google ML Kit Text Recognition 16.x
-Grafikler        : Vico (papacoelho/vico)
-Coroutines       : Kotlin Coroutines + StateFlow/SharedFlow
-Tarih/Saat       : java.time (minSdk 26)
-Lokalizasyon     : Android Per-App Language API + AppCompatDelegate
-Test             : JUnit 5, MockK, Turbine
+Charts           : Vico (papacoelho/vico)
+Async            : Kotlin Coroutines + StateFlow / SharedFlow
+Date / Time      : java.time  (minSdk 26)
+Localization     : Android Per-App Language API + AppCompatDelegate
+Testing          : JUnit 5, MockK, Turbine
 ```
 
-### SDK Hedefleri
+### SDK Targets
 
 ```
-compileSdk  : 35
-minSdk      : 26  (Android 8.0 — java.time ve Scoped Storage)
-targetSdk   : 35
+compileSdk : 35
+minSdk     : 26  (Android 8.0 — java.time + Scoped Storage)
+targetSdk  : 35
 ```
 
 ---
 
-## Modüler Mimari
+## Modular Architecture
 
 ```
-GiderTakip/
-├── app/                              ← Uygulama girişi, Hilt, Navigation graph
+ExpenseTracker/
+├── app/                    ← App entry point, Hilt setup, Navigation graph
 │
-├── buildSrc/                         ← Merkezi Gradle bağımlılık yönetimi
+├── buildSrc/               ← Centralized Gradle dependency management
 │   └── Dependencies.kt
 │
 ├── core/
-│   ├── database/                     ← Room entity, DAO, Database
-│   ├── designsystem/                 ← Tema, renkler, tipografi, ortak bileşenler
-│   ├── domain/                       ← UseCase'ler, Repository arayüzleri, Domain modeller
-│   ├── data/                         ← Repository implementasyonları, DataSource
-│   └── common/                       ← Extension fonksiyonlar, yardımcı sınıflar
+│   ├── database/           ← Room entities, DAOs, Database class
+│   ├── designsystem/       ← Theme, colors, typography, shared Composables
+│   ├── domain/             ← Use cases, Repository interfaces, Domain models
+│   ├── data/               ← Repository implementations, DataSources
+│   └── common/             ← Extension functions, utilities, LocaleManager
 │
 └── feature/
-    ├── dashboard/                    ← Ana ekran: harcama listesi, aylık özet
-    ├── receipt-scanner/              ← Kamera, OCR, galeri kayıt
-    ├── expense-detail/               ← Harcama ekleme/düzenleme formu
-    ├── statistics/                   ← Grafikler, analiz ekranı
-    └── settings/                     ← Ayarlar, dışa aktarma, bütçe yönetimi
+    ├── dashboard/          ← Home screen: expense list, monthly summary
+    ├── receipt-scanner/    ← Camera, OCR, gallery save
+    ├── expense-detail/     ← Add / edit expense form
+    ├── statistics/         ← Charts, analytics screen
+    └── settings/           ← Settings, export, budget, language picker
 ```
 
 ---
 
-## Veri Modeli
+## Data Model
 
-### Expense (Harcama)
+### Expense
 
 ```kotlin
 @Entity(tableName = "expenses")
 data class ExpenseEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val amount: Double,            // Tutar
-    val date: Long,                // Epoch millis
-    val merchant: String,          // Mağaza adı
-    val category: String,          // Kategori (enum string)
-    val imageUri: String? = null,  // Fiş fotoğrafı URI
-    val note: String? = null,      // Ek not (E6)
-    val isRecurring: Boolean = false, // Tekrarlayan mı? (E5)
+    val amount: Double,
+    val date: Long,                   // epoch millis
+    val merchant: String,
+    val category: String,             // Category enum name
+    val imageUri: String? = null,     // Receipt photo URI
+    val note: String? = null,         // E6
+    val isRecurring: Boolean = false, // E5
     val createdAt: Long = System.currentTimeMillis()
 )
 ```
 
-### Category (Kategori)
+### Category
 
 ```
-MARKET, RESTORAN, ULASIM, SAGLIK, EGLENCE,
-FATURALAR, GIYIM, ELEKTRONIK, EGITIM, DIGER
+GROCERY, RESTAURANT, TRANSPORT, HEALTH, ENTERTAINMENT,
+BILLS, CLOTHING, ELECTRONICS, EDUCATION, OTHER
 ```
 
-### Budget (Bütçe) — E2
+### Budget (E2)
 
 ```kotlin
 @Entity(tableName = "budgets")
@@ -218,121 +217,123 @@ data class BudgetEntity(
 
 ---
 
-## Geliştirme Adımları
+## Development Steps
 
-### Adım 1 — Gradle & Proje Altyapısı
-- `buildSrc/` ile merkezi versiyon yönetimi
-- Tüm modüllerin `build.gradle.kts` dosyaları
-- Room, ML Kit, Compose, Hilt, Coil, Vico bağımlılıkları
-- `gradle.properties` ve `proguard-rules.pro`
+### Step 1 — Gradle & Project Setup
+- `buildSrc/` with centralized version management
+- `gradle/libs.versions.toml` version catalog
+- `build.gradle.kts` for all modules
+- Dependencies: Room, ML Kit, Compose, Hilt, Coil, Vico, DataStore
+- `gradle.properties` and `proguard-rules.pro`
 
-### Adım 2 — `:core:database`
+### Step 2 — `:core:database`
 - `ExpenseEntity`, `BudgetEntity`
 - `ExpenseDao` (CRUD + Flow queries)
-- `GiderTakipDatabase` (Room singleton)
-- `CategoryConverter` (TypeConverter)
+- `GiderTakipDatabase` Room singleton
+- `CategoryConverter` TypeConverter
 
-### Adım 3 — `:feature:receipt-scanner`
-- `CameraX` ile fotoğraf çekme
-- `MediaStore` ile "GiderTakipUygulamasi" albümüne kayıt
-- ML Kit `TextRecognizer` entegrasyonu
-- Regex ile `amount`, `date`, `merchant` çıkarma
+### Step 3 — `:feature:receipt-scanner`
+- Photo capture with CameraX
+- Save to "ExpenseTracker" album via MediaStore (Scoped Storage)
+- ML Kit `TextRecognizer` integration
+- Regex extraction of `amount`, `date`, `merchant`
 - `ScannerViewModel` + `ScannerScreen`
 
-### Adım 4 — Dashboard & Expense Detail
-- `:core:domain` UseCase'leri
-- `:feature:dashboard` — harcama listesi, aylık toplam, FAB
-- `:feature:expense-detail` — Compose formu, kategori seçici, tarih picker
-- Room → StateFlow → Compose bağlantısı
+### Step 4 — Dashboard & Expense Detail
+- Use cases in `:core:domain`
+- `:feature:dashboard` — expense list, monthly total, FAB
+- `:feature:expense-detail` — Compose form, category chips, date picker
+- Room → StateFlow → Compose pipeline
 
-### Adım 5 — CSV Export & Share
-- `:feature:settings` içinde `CsvExporter`
-- `FileProvider` yapılandırması
-- `Intent.ACTION_SEND` ile paylaşım
-- İsteğe bağlı: tarih aralığı filtreli export
+### Step 5 — CSV Export & Share
+- `CsvExporter` in `:core:common`
+- `FileProvider` configuration
+- `Intent.ACTION_SEND` share sheet
+- Optional: date-range filtered export
 
-### Adım 6 — Çok Dil Desteği (E11)
-- `gradle/libs.versions.toml`'a DataStore bağımlılığı ekleme
-- `core:common/LocaleManager.kt` — Per-App Language API sarmalayıcı
-- `app/src/main/res/values-{tr,zh-rCN,ar,ru,fr,de}/strings.xml` — 7 dil kaynağı
-- `AndroidManifest.xml` `<locale-config>` ve `supportsRtl="true"` güncelleme
-- `feature:settings/LanguageScreen.kt` — RadioButton'lı dil seçim ekranı
-- `SettingsViewModel` DataStore entegrasyonu
-
----
-
-## Ekran Listesi
-
-| Ekran | Rota | Modül |
-|-------|------|-------|
-| Ana Ekran (Dashboard) | `home` | `feature:dashboard` |
-| Harcama Ekle/Düzenle | `expense/{id}` | `feature:expense-detail` |
-| Fiş Tara | `scanner` | `feature:receipt-scanner` |
-| İstatistikler | `statistics` | `feature:statistics` |
-| Ayarlar & Dışa Aktar | `settings` | `feature:settings` |
+### Step 6 — Multi-Language Support (E11)
+- DataStore dependency in `libs.versions.toml`
+- `LocaleManager.kt` in `core:common`
+- 7 `strings.xml` resource files (en, tr, zh-rCN, ar, ru, fr, de)
+- `locale_config.xml` + `android:supportsRtl="true"` in `AndroidManifest.xml`
+- `LanguageScreen.kt` in `feature:settings`
+- `SettingsViewModel` DataStore integration
 
 ---
 
-## İzinler (AndroidManifest)
+## Screen List
+
+| Screen | Route | Module |
+|--------|-------|--------|
+| Dashboard | `home` | `feature:dashboard` |
+| Add / Edit Expense | `expense/{id}` | `feature:expense-detail` |
+| Scan Receipt | `scanner` | `feature:receipt-scanner` |
+| Statistics | `statistics` | `feature:statistics` |
+| Settings & Export | `settings` | `feature:settings` |
+| Language Picker | `settings/language` | `feature:settings` |
+
+---
+
+## Permissions (AndroidManifest)
 
 ```xml
-<!-- Kamera -->
+<!-- Camera -->
 <uses-permission android:name="android.permission.CAMERA" />
 
-<!-- Galeri okuma (Android 12 ve altı) -->
+<!-- Gallery read — Android 12 and below -->
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
     android:maxSdkVersion="32" />
 
-<!-- Medya okuma (Android 13+) -->
+<!-- Media read — Android 13+ -->
 <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
-<!-- Galeri yazma (Android 9 ve altı) -->
+<!-- Gallery write — Android 9 and below -->
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
     android:maxSdkVersion="28" />
 ```
 
 ---
 
-## OCR Regex Kuralları
+## OCR Regex Rules
 
 ```
-Tutar   : (?i)(toplam|total|tutar|amount|genel toplam)[\s:*]*([0-9]+[.,][0-9]{2})
-         veya en büyük para değeri (fallback)
-Tarih   : dd[./\-]MM[./\-]yyyy  |  dd MMM yyyy  |  yyyy-MM-dd
-Mağaza  : İlk 1-3 satır (büyük harfli veya tümü büyük blok)
-```
-
----
-
-## UI/UX Kararları
-
-- **Renk paleti**: Material You dinamik renk (Android 12+), sabit mor/lacivert tema (eski sürümler)
-- **Bottom Navigation**: Dashboard · Tara · İstatistik · Ayarlar
-- **FAB**: Dashboard'da "Harcama Ekle" (manuel veya tarama seç)
-- **Boş Durum**: İlk kullanımda onboarding kartı
-- **Hata Durumu**: OCR başarısız → otomatik manuel forma geç
-- **Tarih Formatı**: `dd MMMM yyyy` — seçili locale'e göre dinamik (`DateTimeFormatter.ofLocalizedDate`)
-- **Para Formatı**: `NumberFormat.getCurrencyInstance(locale)` — locale'e uygun ondalık ve para birimi
-- **RTL Desteği**: Arapça seçildiğinde `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl)` ile tam RTL
-- **İlk Açılış**: Sistem dilini oku → destekleniyorsa uygula, değilse İngilizce
-
----
-
-## Test Stratejisi
-
-```
-Unit Test   : UseCase, Repository, CsvExporter, Regex fonksiyonları
-UI Test     : Dashboard liste render, form validasyon (Compose Test)
-Integration : Room in-memory DB sorgu testleri
+Amount  : (?i)(total|amount|grand total|toplam|tutar|合计|مجموع|итого|montant|gesamtbetrag)[\s:*]*([0-9]+[.,][0-9]{2})
+          fallback: largest currency value in the text
+Date    : dd[./\-]MM[./\-]yyyy  |  dd MMM yyyy  |  yyyy-MM-dd
+Merchant: First 1–3 lines (all-caps block or large-font text)
 ```
 
 ---
 
-## Tamamlanma Kriterleri (Definition of Done)
+## UI / UX Decisions
 
-- [ ] Adım 1: Proje derleniyor, tüm modüller bağlanıyor
-- [ ] Adım 2: Room DB unit testleri geçiyor
-- [ ] Adım 3: Gerçek cihazda kamera açılıyor, fiş taranıyor, tutar doğru çıkarılıyor
-- [ ] Adım 4: Harcama eklenip liste'de görünüyor, Room'dan geliyor
-- [ ] Adım 5: CSV dosyası oluşuyor, WhatsApp ile paylaşılabiliyor
-- [ ] Adım 6: 7 dil arasında geçiş yapılabiliyor, Arapça'da UI sağdan sola dönüyor, tercih uygulama yeniden başlatıldığında korunuyor
+- **Color palette**: Material You dynamic color (Android 12+), fixed indigo/teal seed (older devices)
+- **Bottom Navigation**: Dashboard · Scan · Statistics · Settings
+- **FAB**: "Add Expense" on Dashboard (choose: manual or scan)
+- **Empty state**: Onboarding card on first launch
+- **OCR failure**: Automatically fall back to manual entry form
+- **Date format**: `dd MMMM yyyy` — dynamic via `DateTimeFormatter.ofLocalizedDate(locale)`
+- **Amount format**: `NumberFormat.getCurrencyInstance(locale)` — locale-aware separators
+- **RTL**: Arabic selection triggers `LayoutDirection.Rtl` via `CompositionLocalProvider`
+- **Gallery album**: `"ExpenseTracker"` (English, consistent across all locales)
+
+---
+
+## Testing Strategy
+
+```
+Unit        : Use cases, Repository, CsvExporter, OCR regex
+UI          : Dashboard list render, form validation (Compose Test)
+Integration : Room in-memory DB query tests
+```
+
+---
+
+## Definition of Done
+
+- [ ] Step 1: Project compiles, all modules resolve
+- [ ] Step 2: Room DB unit tests pass
+- [ ] Step 3: Camera opens on a real device, receipt scanned, amount extracted correctly
+- [ ] Step 4: Expense added, appears in list, persisted in Room
+- [ ] Step 5: CSV file generated, shareable via WhatsApp / email
+- [ ] Step 6: All 7 languages switchable, Arabic flips layout to RTL, preference survives app restart
